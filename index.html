@@ -1,0 +1,1328 @@
+<!doctype html>
+<html lang="id" class="h-full">
+ <head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>TRY OUT TKA - Gugus Ngajum</title>
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script src="/_sdk/element_sdk.js"></script>
+  <script src="/_sdk/data_sdk.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet">
+  <style>
+    * { font-family: 'Poppins', sans-serif; }
+    .gradient-bg { background: linear-gradient(135deg, #1e3a5f 0%, #0d1b2a 50%, #1e3a5f 100%); }
+    .glass-card { background: rgba(255,255,255,0.95); backdrop-filter: blur(10px); }
+    .question-nav-btn { transition: all 0.2s ease; }
+    .question-nav-btn:hover { transform: scale(1.1); }
+    .option-btn { transition: all 0.3s ease; }
+    .option-btn:hover:not(.selected) { background: #e0f2fe; border-color: #0284c7; }
+    .option-btn.selected { background: #22c55e; color: white; border-color: #16a34a; }
+    .fade-in { animation: fadeIn 0.3s ease; }
+    @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+    .pulse { animation: pulse 2s infinite; }
+    @keyframes pulse { 0%, 100% { opacity: 1; } 50% { opacity: 0.7; } }
+    input[type="number"]::-webkit-inner-spin-button,
+    input[type="number"]::-webkit-outer-spin-button { -webkit-appearance: none; margin: 0; }
+    input[type="number"] { -moz-appearance: textfield; }
+    .checkbox-option { cursor: pointer; }
+    .checkbox-option input:checked + span { background: #22c55e; color: white; border-color: #16a34a; }
+  </style>
+  <style>body { box-sizing: border-box; }</style>
+ </head>
+ <body class="h-full gradient-bg overflow-auto">
+  <div id="app" class="min-h-full w-full">
+   <!-- Home Page -->
+   <div id="homePage" class="min-h-full flex flex-col items-center justify-center p-4 fade-in">
+    <div class="glass-card rounded-3xl shadow-2xl p-8 w-full max-w-md">
+     <div class="text-center mb-6">
+      <img src="https://i.ibb.co.com/0R7zCWVS/kemdikbud.png" alt="Logo Kemdikbud" class="mx-auto h-24 w-auto mb-4" onerror="this.style.background='linear-gradient(135deg, #3b82f6, #1d4ed8)'; this.style.height='96px'; this.style.width='96px'; this.style.borderRadius='50%'; this.alt='Logo';">
+      <h1 id="mainTitle" class="text-3xl font-bold text-blue-900">TRY OUT TKA</h1>
+      <h2 id="subtitle" class="text-xl font-semibold text-blue-700">Gugus Maguan</h2>
+     </div>
+     <div class="space-y-4">
+      <div>
+       <label class="block text-sm font-medium text-gray-700 mb-1">Nama Siswa</label> <input type="text" id="studentName" placeholder="Masukkan nama lengkap" class="w-full px-4 py-3 border-2 border-gray-200 rounded-xl focus:border-blue-500 focus:ring-2 focus:ring-blue-200 transition">
+      </div>
+      <div>
+       <label class="block text-sm font-medium text-gray-700 mb-1">NISN</label> <input type="text" id="studentNISN" placeholder="Masukkan NISN (angka saja)" class="w-full px-4 py-3 border-2 border-gray-200 rounded-xl focus:border-blue-500 focus:ring-2 focus:ring-blue-200 transition">
+       <p id="nisnError" class="text-red-500 text-sm mt-1 hidden">⚠️ NISN hanya boleh berisi angka!</p>
+      </div>
+      <div>
+       <label class="block text-sm font-medium text-gray-700 mb-1">Sekolah</label> <select id="studentSchool" class="w-full px-4 py-3 border-2 border-gray-200 rounded-xl focus:border-blue-500 focus:ring-2 focus:ring-blue-200 transition bg-white"> <option value="">Pilih Sekolah</option> <option value="SD Negeri 1 Ngajum">SD Negeri 1 Ngajum</option> <option value="SD Negeri 5 Ngajum">SD Negeri 5 Ngajum</option> <option value="SD Negeri 1 Ngasem">SD Negeri 1 Ngasem</option> <option value="SD Negeri 2 Ngasem">SD Negeri 2 Ngasem</option> <option value="SD Negeri 3 Ngasem">SD Negeri 3 Ngasem</option> <option value="SD Negeri 4 Ngasem">SD Negeri 4 Ngasem</option> <option value="SD Negeri 1 Palaan">SD Negeri 1 Palaan</option> <option value="SD Negeri 2 Palaan">SD Negeri 2 Palaan</option> </select>
+      </div>
+      <div>
+       <label class="block text-sm font-medium text-gray-700 mb-1">Mata Pelajaran</label> <select id="studentSubject" class="w-full px-4 py-3 border-2 border-gray-200 rounded-xl focus:border-blue-500 focus:ring-2 focus:ring-blue-200 transition bg-white"> <option value="">Pilih Mata Pelajaran</option> <option value="Bahasa Indonesia">Bahasa Indonesia</option> <option value="Matematika">Matematika</option> </select>
+      </div><button id="startExamBtn" class="w-full bg-gradient-to-r from-blue-600 to-blue-700 text-white py-3 rounded-xl font-semibold hover:from-blue-700 hover:to-blue-800 transition shadow-lg"> 🚀 Mulai Ujian </button>
+      <div class="border-t pt-4 mt-4">
+       <button id="showAdminBtn" class="w-full bg-gray-100 text-gray-700 py-2 rounded-xl font-medium hover:bg-gray-200 transition text-sm"> 🔐 Panel Admin </button>
+      </div>
+     </div>
+    </div>
+    <footer class="mt-6 text-center text-white/80 text-sm">
+     Made with <span class="text-red-400">❤️</span> by KKKS Kec. Ngajum dan PGRI Ngajum
+    </footer>
+   </div><!-- Admin Login Modal -->
+   <div id="adminLoginModal" class="hidden fixed inset-0 bg-black/50 flex items-center justify-center z-50 p-4">
+    <div class="glass-card rounded-2xl p-6 w-full max-w-sm fade-in">
+     <h3 class="text-xl font-bold text-gray-800 mb-4">🔐 Login Admin</h3>
+     <div class="relative">
+      <input type="password" id="adminPassword" placeholder="Masukkan password" class="w-full px-4 py-3 border-2 border-gray-200 rounded-xl focus:border-blue-500 transition pr-12"> <button id="togglePassword" class="absolute right-3 top-1/2 -translate-y-1/2 text-gray-500 hover:text-gray-700"> <span id="eyeIcon">👁️</span> </button>
+     </div>
+     <p id="adminError" class="text-red-500 text-sm mt-2 hidden">Password salah!</p>
+     <div class="flex gap-2 mt-4">
+      <button id="cancelAdminBtn" class="flex-1 bg-gray-200 text-gray-700 py-2 rounded-xl font-medium hover:bg-gray-300 transition">Batal</button> <button id="loginAdminBtn" class="flex-1 bg-blue-600 text-white py-2 rounded-xl font-medium hover:bg-blue-700 transition">Masuk</button>
+     </div>
+    </div>
+   </div><!-- Admin Panel -->
+   <div id="adminPanel" class="hidden min-h-full p-4 fade-in">
+    <div class="glass-card rounded-2xl shadow-xl p-6 max-w-6xl mx-auto">
+     <div class="flex justify-between items-center mb-6 flex-wrap gap-4">
+      <h2 class="text-2xl font-bold text-gray-800">⚙️ Panel Admin</h2><button id="backFromAdmin" class="bg-gray-200 text-gray-700 px-4 py-2 rounded-xl font-medium hover:bg-gray-300 transition">← Kembali</button>
+     </div>
+     <div class="flex flex-wrap gap-2 mb-6">
+      <button class="admin-tab px-4 py-2 rounded-xl font-medium transition bg-blue-600 text-white" data-tab="addQuestion">➕ Tambah Soal</button> <button class="admin-tab px-4 py-2 rounded-xl font-medium transition bg-gray-200 text-gray-700" data-tab="previewQuestions">👁️ Preview Soal</button> <button class="admin-tab px-4 py-2 rounded-xl font-medium transition bg-gray-200 text-gray-700" data-tab="analysis">📊 Analisis Jawaban</button>
+     </div><!-- Add Question Tab -->
+     <div id="addQuestionTab" class="admin-tab-content">
+      <div class="bg-blue-50 rounded-xl p-6">
+       <h3 class="text-lg font-semibold text-gray-800 mb-4">Tambah Soal Baru</h3>
+       <div class="grid md:grid-cols-2 gap-4">
+        <div>
+         <label class="block text-sm font-medium text-gray-700 mb-1">Mata Pelajaran</label> <select id="qSubject" class="w-full px-4 py-2 border-2 border-gray-200 rounded-xl bg-white"> <option value="Bahasa Indonesia">Bahasa Indonesia</option> <option value="Matematika">Matematika</option> </select>
+        </div>
+        <div>
+         <label class="block text-sm font-medium text-gray-700 mb-1">Tipe Soal</label> <select id="qType" class="w-full px-4 py-2 border-2 border-gray-200 rounded-xl bg-white"> <option value="multiple_choice">Pilihan Ganda</option> <option value="multiple_answer">PG Kompleks (Multiple Answer)</option> <option value="true_false">Benar-Salah</option> </select>
+        </div>
+       </div>
+       <div class="mt-4">
+        <label class="block text-sm font-medium text-gray-700 mb-1">Stimulus (Teks)</label> <textarea id="qStimulus" rows="3" placeholder="Masukkan stimulus soal (opsional)" class="w-full px-4 py-2 border-2 border-gray-200 rounded-xl"></textarea>
+       </div>
+       <div class="mt-4">
+        <label class="block text-sm font-medium text-gray-700 mb-1">URL Gambar Stimulus (opsional)</label> <input type="text" id="qStimulusImage" placeholder="https://example.com/image.jpg" class="w-full px-4 py-2 border-2 border-gray-200 rounded-xl">
+       </div>
+       <div class="mt-4">
+        <label class="block text-sm font-medium text-gray-700 mb-1">Pertanyaan</label> <textarea id="qQuestion" rows="2" placeholder="Masukkan pertanyaan" class="w-full px-4 py-2 border-2 border-gray-200 rounded-xl"></textarea>
+       </div><!-- Multiple Choice Options -->
+       <div id="mcOptions" class="mt-4 space-y-2">
+        <label class="block text-sm font-medium text-gray-700 mb-1">Opsi Jawaban</label>
+        <div class="flex gap-2 items-center">
+         <span class="w-8 font-semibold">A.</span> <input type="text" id="qOptionA" placeholder="Opsi A" class="flex-1 px-4 py-2 border-2 border-gray-200 rounded-xl">
+        </div>
+        <div class="flex gap-2 items-center">
+         <span class="w-8 font-semibold">B.</span> <input type="text" id="qOptionB" placeholder="Opsi B" class="flex-1 px-4 py-2 border-2 border-gray-200 rounded-xl">
+        </div>
+        <div class="flex gap-2 items-center">
+         <span class="w-8 font-semibold">C.</span> <input type="text" id="qOptionC" placeholder="Opsi C" class="flex-1 px-4 py-2 border-2 border-gray-200 rounded-xl">
+        </div>
+        <div class="flex gap-2 items-center">
+         <span class="w-8 font-semibold">D.</span> <input type="text" id="qOptionD" placeholder="Opsi D" class="flex-1 px-4 py-2 border-2 border-gray-200 rounded-xl">
+        </div>
+        <div class="mt-2">
+         <label class="block text-sm font-medium text-gray-700 mb-1">Kunci Jawaban</label> <select id="qCorrectAnswer" class="w-full px-4 py-2 border-2 border-gray-200 rounded-xl bg-white"> <option value="A">A</option> <option value="B">B</option> <option value="C">C</option> <option value="D">D</option> </select>
+        </div>
+       </div><!-- Multiple Answer Options -->
+       <div id="maOptions" class="mt-4 hidden">
+        <label class="block text-sm font-medium text-gray-700 mb-1">Opsi Jawaban (Centang yang benar)</label>
+        <div class="space-y-2">
+         <div class="flex gap-2 items-center">
+          <input type="checkbox" id="maA" class="w-5 h-5"> <span class="w-8 font-semibold">A.</span> <input type="text" id="qMAOptionA" placeholder="Opsi A" class="flex-1 px-4 py-2 border-2 border-gray-200 rounded-xl">
+         </div>
+         <div class="flex gap-2 items-center">
+          <input type="checkbox" id="maB" class="w-5 h-5"> <span class="w-8 font-semibold">B.</span> <input type="text" id="qMAOptionB" placeholder="Opsi B" class="flex-1 px-4 py-2 border-2 border-gray-200 rounded-xl">
+         </div>
+         <div class="flex gap-2 items-center">
+          <input type="checkbox" id="maC" class="w-5 h-5"> <span class="w-8 font-semibold">C.</span> <input type="text" id="qMAOptionC" placeholder="Opsi C" class="flex-1 px-4 py-2 border-2 border-gray-200 rounded-xl">
+         </div>
+         <div class="flex gap-2 items-center">
+          <input type="checkbox" id="maD" class="w-5 h-5"> <span class="w-8 font-semibold">D.</span> <input type="text" id="qMAOptionD" placeholder="Opsi D" class="flex-1 px-4 py-2 border-2 border-gray-200 rounded-xl">
+         </div>
+        </div>
+       </div><!-- True False Options -->
+       <div id="tfOptions" class="mt-4 hidden">
+        <label class="block text-sm font-medium text-gray-700 mb-1">Pernyataan Benar-Salah</label>
+        <div id="tfStatements" class="space-y-2">
+         <div class="flex gap-2 items-center">
+          <span class="w-6">1.</span> <input type="text" placeholder="Pernyataan 1" class="flex-1 px-4 py-2 border-2 border-gray-200 rounded-xl tf-statement"> <select class="px-2 py-2 border-2 border-gray-200 rounded-xl bg-white tf-answer"> <option value="true">Benar</option> <option value="false">Salah</option> </select>
+         </div>
+         <div class="flex gap-2 items-center">
+          <span class="w-6">2.</span> <input type="text" placeholder="Pernyataan 2" class="flex-1 px-4 py-2 border-2 border-gray-200 rounded-xl tf-statement"> <select class="px-2 py-2 border-2 border-gray-200 rounded-xl bg-white tf-answer"> <option value="true">Benar</option> <option value="false">Salah</option> </select>
+         </div>
+         <div class="flex gap-2 items-center">
+          <span class="w-6">3.</span> <input type="text" placeholder="Pernyataan 3" class="flex-1 px-4 py-2 border-2 border-gray-200 rounded-xl tf-statement"> <select class="px-2 py-2 border-2 border-gray-200 rounded-xl bg-white tf-answer"> <option value="true">Benar</option> <option value="false">Salah</option> </select>
+         </div>
+        </div>
+       </div>
+       <div class="mt-6 flex gap-2">
+        <button id="saveQuestionBtn" class="flex-1 bg-green-600 text-white py-3 rounded-xl font-semibold hover:bg-green-700 transition">💾 Simpan Soal</button> <button id="clearFormBtn" class="bg-gray-200 text-gray-700 px-6 py-3 rounded-xl font-medium hover:bg-gray-300 transition">🔄 Reset</button>
+       </div>
+      </div>
+     </div><!-- Preview Questions Tab -->
+     <div id="previewQuestionsTab" class="admin-tab-content hidden">
+      <div class="bg-green-50 rounded-xl p-6">
+       <div class="flex flex-wrap gap-4 mb-4 items-end">
+        <div>
+         <label class="block text-sm font-medium text-gray-700 mb-1">Mata Pelajaran</label> <select id="previewSubject" class="px-4 py-2 border-2 border-gray-200 rounded-xl bg-white"> <option value="">Semua</option> <option value="Bahasa Indonesia">Bahasa Indonesia</option> <option value="Matematika">Matematika</option> </select>
+        </div>
+       </div>
+       <div class="flex gap-4 mb-4 p-3 bg-white rounded-xl">
+        <div class="text-sm"><span class="font-semibold text-blue-600" id="countBI">0</span> Soal Bahasa Indonesia
+        </div>
+        <div class="text-sm"><span class="font-semibold text-green-600" id="countMTK">0</span> Soal Matematika
+        </div>
+       </div>
+       <div id="questionsList" class="space-y-4 max-h-96 overflow-y-auto">
+        <p class="text-gray-500 text-center py-8">Belum ada soal yang ditambahkan</p>
+       </div>
+      </div>
+     </div><!-- Analysis Tab -->
+     <div id="analysisTab" class="admin-tab-content hidden">
+      <div class="bg-purple-50 rounded-xl p-6">
+       <div class="flex flex-wrap gap-4 mb-4">
+        <div>
+         <label class="block text-sm font-medium text-gray-700 mb-1">Mata Pelajaran</label> <select id="analysisSubject" class="px-4 py-2 border-2 border-gray-200 rounded-xl bg-white"> <option value="">Semua</option> <option value="Bahasa Indonesia">Bahasa Indonesia</option> <option value="Matematika">Matematika</option> </select>
+        </div>
+        <div>
+         <label class="block text-sm font-medium text-gray-700 mb-1">Sekolah</label> <select id="analysisSchool" class="px-4 py-2 border-2 border-gray-200 rounded-xl bg-white"> <option value="">Semua</option> <option value="SD Negeri 1 Ngajum">SD Negeri 1 Ngajum</option> <option value="SD Negeri 5 Ngajum">SD Negeri 5 Ngajum</option> <option value="SD Negeri 1 Ngasem">SD Negeri 1 Ngasem</option> <option value="SD Negeri 2 Ngasem">SD Negeri 2 Ngasem</option> <option value="SD Negeri 3 Ngasem">SD Negeri 3 Ngasem</option> <option value="SD Negeri 4 Ngasem">SD Negeri 4 Ngasem</option> <option value="SD Negeri 1 Palaan">SD Negeri 1 Palaan</option> <option value="SD Negeri 2 Palaan">SD Negeri 2 Palaan</option> </select>
+        </div>
+        <div>
+         <label class="block text-sm font-medium text-gray-700 mb-1">Urutkan</label> <select id="analysisSort" class="px-4 py-2 border-2 border-gray-200 rounded-xl bg-white"> <option value="name_asc">Nama (A-Z)</option> <option value="name_desc">Nama (Z-A)</option> <option value="score_desc">Nilai Tertinggi</option> <option value="score_asc">Nilai Terendah</option> <option value="date_desc">Terbaru</option> <option value="date_asc">Terlama</option> </select>
+        </div>
+       </div>
+       <div class="overflow-x-auto">
+        <table class="w-full bg-white rounded-xl overflow-hidden">
+         <thead class="bg-purple-600 text-white">
+          <tr>
+           <th class="px-4 py-3 text-left">No</th>
+           <th class="px-4 py-3 text-left">Nama</th>
+           <th class="px-4 py-3 text-left">NISN</th>
+           <th class="px-4 py-3 text-left">Sekolah</th>
+           <th class="px-4 py-3 text-left">Mapel</th>
+           <th class="px-4 py-3 text-center">Skor</th>
+           <th class="px-4 py-3 text-center">Nilai</th>
+           <th class="px-4 py-3 text-center">Detail</th>
+          </tr>
+         </thead>
+         <tbody id="analysisTableBody">
+          <tr>
+           <td colspan="8" class="text-center py-8 text-gray-500">Belum ada data hasil ujian</td>
+          </tr>
+         </tbody>
+        </table>
+       </div>
+      </div>
+     </div>
+    </div>
+   </div><!-- Exam Page -->
+   <div id="examPage" class="hidden min-h-full p-4 fade-in">
+    <div class="max-w-5xl mx-auto">
+     <!-- Header -->
+     <div class="glass-card rounded-2xl p-4 mb-4 flex flex-wrap justify-between items-center gap-4">
+      <div>
+       <h2 class="text-lg font-bold text-gray-800" id="examSubjectTitle">Ujian</h2>
+       <p class="text-sm text-gray-600" id="examStudentInfo">Nama Siswa</p>
+      </div>
+      <div class="flex items-center gap-4">
+       <div class="bg-red-100 px-4 py-2 rounded-xl">
+        <span class="text-red-600 font-bold" id="timerDisplay">75:00</span>
+       </div><button id="submitExamBtn" class="bg-green-600 text-white px-6 py-2 rounded-xl font-semibold hover:bg-green-700 transition disabled:bg-gray-400 disabled:cursor-not-allowed"> ✅ Submit </button>
+      </div>
+     </div><!-- Question Navigation -->
+     <div class="glass-card rounded-2xl p-4 mb-4">
+      <p class="text-sm font-medium text-gray-700 mb-2">Navigasi Soal:</p>
+      <div id="questionNav" class="flex flex-wrap gap-2">
+       <!-- Navigation buttons will be generated here -->
+      </div>
+     </div><!-- Question Display -->
+     <div class="glass-card rounded-2xl p-6">
+      <div id="questionContent">
+       <!-- Question content will be displayed here -->
+      </div>
+      <div class="flex justify-between mt-6">
+       <button id="prevQuestionBtn" class="bg-gray-200 text-gray-700 px-6 py-2 rounded-xl font-medium hover:bg-gray-300 transition disabled:opacity-50">← Sebelumnya</button> <button id="nextQuestionBtn" class="bg-blue-600 text-white px-6 py-2 rounded-xl font-medium hover:bg-blue-700 transition disabled:opacity-50">Selanjutnya →</button>
+      </div>
+     </div>
+    </div>
+   </div><!-- Result Page -->
+   <div id="resultPage" class="hidden min-h-full flex items-center justify-center p-4 fade-in">
+    <div class="glass-card rounded-3xl p-8 w-full max-w-lg text-center">
+     <div class="text-6xl mb-4">
+      🎉
+     </div>
+     <h2 class="text-2xl font-bold text-gray-800 mb-2">Ujian Selesai!</h2>
+     <p id="resultStudentName" class="text-gray-600 mb-6">Nama Siswa</p>
+     <div class="bg-gradient-to-r from-blue-500 to-purple-600 text-white rounded-2xl p-6 mb-6">
+      <p class="text-sm opacity-80">Nilai Akhir</p>
+      <p id="resultScore" class="text-5xl font-bold">0</p>
+     </div>
+     <div class="grid grid-cols-2 gap-4 mb-6">
+      <div class="bg-green-100 rounded-xl p-4">
+       <p class="text-sm text-green-700">Benar</p>
+       <p id="resultCorrect" class="text-2xl font-bold text-green-600">0</p>
+      </div>
+      <div class="bg-red-100 rounded-xl p-4">
+       <p class="text-sm text-red-700">Salah</p>
+       <p id="resultWrong" class="text-2xl font-bold text-red-600">0</p>
+      </div>
+     </div>
+     <div class="text-left mb-6 max-h-60 overflow-y-auto">
+      <p class="font-semibold text-gray-700 mb-2">Detail Jawaban:</p>
+      <div id="resultDetails" class="space-y-2 text-sm">
+       <!-- Details will be shown here -->
+      </div>
+     </div><button id="backToHomeBtn" class="w-full bg-blue-600 text-white py-3 rounded-xl font-semibold hover:bg-blue-700 transition"> 🏠 Kembali ke Beranda </button>
+    </div>
+   </div><!-- Edit Question Modal -->
+   <div id="editQuestionModal" class="hidden fixed inset-0 bg-black/50 flex items-center justify-center z-50 p-4 overflow-y-auto">
+    <div class="glass-card rounded-2xl p-6 w-full max-w-2xl my-8 fade-in">
+     <h3 class="text-xl font-bold text-gray-800 mb-4">✏️ Edit Soal</h3>
+     <div id="editFormContent">
+      <!-- Edit form will be generated dynamically -->
+     </div>
+     <div class="flex gap-2 mt-4">
+      <button id="cancelEditBtn" class="flex-1 bg-gray-200 text-gray-700 py-2 rounded-xl font-medium hover:bg-gray-300 transition">Batal</button> <button id="saveEditBtn" class="flex-1 bg-blue-600 text-white py-2 rounded-xl font-medium hover:bg-blue-700 transition">Simpan</button>
+     </div>
+    </div>
+   </div><!-- Detail Modal -->
+   <div id="detailModal" class="hidden fixed inset-0 bg-black/50 flex items-center justify-center z-50 p-4 overflow-y-auto">
+    <div class="glass-card rounded-2xl p-6 w-full max-w-3xl my-8 fade-in">
+     <div class="flex justify-between items-center mb-4">
+      <h3 class="text-xl font-bold text-gray-800">📋 Detail Jawaban Siswa</h3><button id="closeDetailBtn" class="text-gray-500 hover:text-gray-700 text-2xl">×</button>
+     </div>
+     <div id="detailContent" class="max-h-96 overflow-y-auto">
+      <!-- Detail content will be shown here -->
+     </div>
+    </div>
+   </div><!-- Toast Notification -->
+   <div id="toast" class="hidden fixed bottom-4 right-4 bg-gray-800 text-white px-6 py-3 rounded-xl shadow-lg z-50 fade-in">
+    <span id="toastMessage"></span>
+   </div><!-- Confirmation Modal -->
+   <div id="confirmModal" class="hidden fixed inset-0 bg-black/50 flex items-center justify-center z-50 p-4">
+    <div class="glass-card rounded-2xl p-6 w-full max-w-sm fade-in">
+     <h3 class="text-lg font-bold text-gray-800 mb-2" id="confirmTitle">Konfirmasi</h3>
+     <p class="text-gray-600 mb-4" id="confirmMessage">Apakah Anda yakin?</p>
+     <div class="flex gap-2">
+      <button id="confirmCancelBtn" class="flex-1 bg-gray-200 text-gray-700 py-2 rounded-xl font-medium hover:bg-gray-300 transition">Batal</button> <button id="confirmOkBtn" class="flex-1 bg-red-600 text-white py-2 rounded-xl font-medium hover:bg-red-700 transition">Ya, Hapus</button>
+     </div>
+    </div>
+   </div>
+  </div>
+  <script>
+    // App State
+    let appData = {
+      questions: [],
+      results: []
+    };
+    
+    let currentExam = {
+      studentName: '',
+      studentNISN: '',
+      studentSchool: '',
+      subject: '',
+      questions: [],
+      answers: {},
+      currentIndex: 0,
+      timeRemaining: 0,
+      timerInterval: null
+    };
+    
+    let editingQuestionId = null;
+    let confirmCallback = null;
+    
+    const defaultConfig = {
+      main_title: 'TRY OUT TKA',
+      subtitle: 'Gugus Ngajum',
+      primary_color: '#1e3a5f',
+      secondary_color: '#ffffff',
+      text_color: '#1f2937',
+      accent_color: '#2563eb',
+      button_color: '#16a34a'
+    };
+    
+    // Data Handler
+    const dataHandler = {
+      onDataChanged(data) {
+        appData.questions = data.filter(d => d.type === 'question');
+        appData.results = data.filter(d => d.type === 'result');
+        updateQuestionCounts();
+        renderQuestionsList();
+        renderAnalysisTable();
+      }
+    };
+    
+    // Initialize SDKs
+    async function initApp() {
+      if (window.elementSdk) {
+        window.elementSdk.init({
+          defaultConfig,
+          onConfigChange: async (config) => {
+            document.getElementById('mainTitle').textContent = config.main_title || defaultConfig.main_title;
+            document.getElementById('subtitle').textContent = config.subtitle || defaultConfig.subtitle;
+          },
+          mapToCapabilities: (config) => ({
+            recolorables: [],
+            borderables: [],
+            fontEditable: undefined,
+            fontSizeable: undefined
+          }),
+          mapToEditPanelValues: (config) => new Map([
+            ['main_title', config.main_title || defaultConfig.main_title],
+            ['subtitle', config.subtitle || defaultConfig.subtitle]
+          ])
+        });
+      }
+      
+      if (window.dataSdk) {
+        const result = await window.dataSdk.init(dataHandler);
+        if (!result.isOk) {
+          console.error('Failed to initialize Data SDK');
+        }
+      }
+      
+      setupEventListeners();
+    }
+    
+    // Show Toast
+    function showToast(message, duration = 3000) {
+      const toast = document.getElementById('toast');
+      const toastMessage = document.getElementById('toastMessage');
+      toastMessage.textContent = message;
+      toast.classList.remove('hidden');
+      setTimeout(() => toast.classList.add('hidden'), duration);
+    }
+    
+    // Show Confirm
+    function showConfirm(title, message, callback) {
+      document.getElementById('confirmTitle').textContent = title;
+      document.getElementById('confirmMessage').textContent = message;
+      document.getElementById('confirmModal').classList.remove('hidden');
+      confirmCallback = callback;
+    }
+    
+    // Update Question Counts
+    function updateQuestionCounts() {
+      const biCount = appData.questions.filter(q => q.subject === 'Bahasa Indonesia').length;
+      const mtkCount = appData.questions.filter(q => q.subject === 'Matematika').length;
+      document.getElementById('countBI').textContent = biCount;
+      document.getElementById('countMTK').textContent = mtkCount;
+    }
+    
+    // Render Questions List
+    function renderQuestionsList() {
+      const container = document.getElementById('questionsList');
+      const filterSubject = document.getElementById('previewSubject').value;
+      
+      let filtered = appData.questions;
+      if (filterSubject) {
+        filtered = filtered.filter(q => q.subject === filterSubject);
+      }
+      
+      filtered.sort((a, b) => a.questionNumber - b.questionNumber);
+      
+      if (filtered.length === 0) {
+        container.innerHTML = '<p class="text-gray-500 text-center py-8">Belum ada soal yang ditambahkan</p>';
+        return;
+      }
+      
+      container.innerHTML = filtered.map((q, idx) => `
+        <div class="bg-white rounded-xl p-4 shadow-sm border-l-4 ${q.subject === 'Bahasa Indonesia' ? 'border-blue-500' : 'border-green-500'}">
+          <div class="flex justify-between items-start mb-2">
+            <div>
+              <span class="text-xs px-2 py-1 rounded-full ${q.subject === 'Bahasa Indonesia' ? 'bg-blue-100 text-blue-700' : 'bg-green-100 text-green-700'}">${q.subject}</span>
+              <span class="text-xs px-2 py-1 rounded-full bg-gray-100 text-gray-600 ml-1">
+                ${q.questionType === 'multiple_choice' ? 'Pilihan Ganda' : q.questionType === 'multiple_answer' ? 'PG Kompleks' : 'Benar-Salah'}
+              </span>
+            </div>
+            <div class="flex gap-1">
+              <button onclick="editQuestion('${q.__backendId}')" class="text-blue-600 hover:text-blue-800 px-2 py-1 text-sm">✏️</button>
+              <button onclick="deleteQuestion('${q.__backendId}')" class="text-red-600 hover:text-red-800 px-2 py-1 text-sm">🗑️</button>
+            </div>
+          </div>
+          ${q.stimulus ? `<p class="text-gray-600 text-sm mb-2 italic">${q.stimulus}</p>` : ''}
+          ${q.stimulusImage ? `<img src="${q.stimulusImage}" class="max-h-32 rounded-lg mb-2" onerror="this.style.display='none'">` : ''}
+          <p class="font-medium text-gray-800 mb-2">${q.question}</p>
+          ${renderQuestionPreview(q)}
+        </div>
+      `).join('');
+    }
+    
+    function renderQuestionPreview(q) {
+      if (q.questionType === 'multiple_choice') {
+        return `
+          <div class="text-sm space-y-1">
+            <div class="${q.correctAnswer === 'A' ? 'text-green-600 font-semibold' : 'text-gray-600'}">A. ${q.optionA}</div>
+            <div class="${q.correctAnswer === 'B' ? 'text-green-600 font-semibold' : 'text-gray-600'}">B. ${q.optionB}</div>
+            <div class="${q.correctAnswer === 'C' ? 'text-green-600 font-semibold' : 'text-gray-600'}">C. ${q.optionC}</div>
+            <div class="${q.correctAnswer === 'D' ? 'text-green-600 font-semibold' : 'text-gray-600'}">D. ${q.optionD}</div>
+            <p class="text-xs text-green-600 mt-2">Kunci: ${q.correctAnswer}</p>
+          </div>
+        `;
+      } else if (q.questionType === 'multiple_answer') {
+        const correctAnswers = q.correctAnswers ? q.correctAnswers.split(',') : [];
+        return `
+          <div class="text-sm space-y-1">
+            <div class="${correctAnswers.includes('A') ? 'text-green-600 font-semibold' : 'text-gray-600'}">A. ${q.optionA} ${correctAnswers.includes('A') ? '✓' : ''}</div>
+            <div class="${correctAnswers.includes('B') ? 'text-green-600 font-semibold' : 'text-gray-600'}">B. ${q.optionB} ${correctAnswers.includes('B') ? '✓' : ''}</div>
+            <div class="${correctAnswers.includes('C') ? 'text-green-600 font-semibold' : 'text-gray-600'}">C. ${q.optionC} ${correctAnswers.includes('C') ? '✓' : ''}</div>
+            <div class="${correctAnswers.includes('D') ? 'text-green-600 font-semibold' : 'text-gray-600'}">D. ${q.optionD} ${correctAnswers.includes('D') ? '✓' : ''}</div>
+            <p class="text-xs text-green-600 mt-2">Kunci: ${correctAnswers.join(', ')}</p>
+          </div>
+        `;
+      } else {
+        const statements = q.statements ? JSON.parse(q.statements) : [];
+        const answers = q.statementAnswers ? JSON.parse(q.statementAnswers) : [];
+        return `
+          <div class="text-sm space-y-1">
+            ${statements.map((s, i) => `
+              <div class="flex justify-between">
+                <span>${i + 1}. ${s}</span>
+                <span class="${answers[i] === 'true' ? 'text-green-600' : 'text-red-600'} font-semibold">${answers[i] === 'true' ? 'Benar' : 'Salah'}</span>
+              </div>
+            `).join('')}
+          </div>
+        `;
+      }
+    }
+    
+    // Render Analysis Table
+    function renderAnalysisTable() {
+      const tbody = document.getElementById('analysisTableBody');
+      const filterSubject = document.getElementById('analysisSubject').value;
+      const filterSchool = document.getElementById('analysisSchool').value;
+      const sortBy = document.getElementById('analysisSort').value;
+      
+      let filtered = [...appData.results];
+      
+      if (filterSubject) {
+        filtered = filtered.filter(r => r.subject === filterSubject);
+      }
+      if (filterSchool) {
+        filtered = filtered.filter(r => r.studentSchool === filterSchool);
+      }
+      
+      // Sort
+      filtered.sort((a, b) => {
+        switch (sortBy) {
+          case 'name_asc': return a.studentName.localeCompare(b.studentName);
+          case 'name_desc': return b.studentName.localeCompare(a.studentName);
+          case 'score_desc': return b.finalScore - a.finalScore;
+          case 'score_asc': return a.finalScore - b.finalScore;
+          case 'date_desc': return new Date(b.submittedAt) - new Date(a.submittedAt);
+          case 'date_asc': return new Date(a.submittedAt) - new Date(b.submittedAt);
+          default: return 0;
+        }
+      });
+      
+      if (filtered.length === 0) {
+        tbody.innerHTML = '<tr><td colspan="8" class="text-center py-8 text-gray-500">Belum ada data hasil ujian</td></tr>';
+        return;
+      }
+      
+      tbody.innerHTML = filtered.map((r, idx) => `
+        <tr class="border-b hover:bg-purple-50">
+          <td class="px-4 py-3">${idx + 1}</td>
+          <td class="px-4 py-3 font-medium">${r.studentName}</td>
+          <td class="px-4 py-3">${r.studentNISN}</td>
+          <td class="px-4 py-3 text-sm">${r.studentSchool}</td>
+          <td class="px-4 py-3">
+            <span class="text-xs px-2 py-1 rounded-full ${r.subject === 'Bahasa Indonesia' ? 'bg-blue-100 text-blue-700' : 'bg-green-100 text-green-700'}">${r.subject}</span>
+          </td>
+          <td class="px-4 py-3 text-center">${r.score}/${r.maxScore}</td>
+          <td class="px-4 py-3 text-center font-bold ${r.finalScore >= 70 ? 'text-green-600' : 'text-red-600'}">${r.finalScore.toFixed(1)}</td>
+          <td class="px-4 py-3 text-center">
+            <button onclick="showResultDetail('${r.__backendId}')" class="text-blue-600 hover:underline text-sm">Lihat</button>
+          </td>
+        </tr>
+      `).join('');
+    }
+    
+    // Show Result Detail
+    function showResultDetail(resultId) {
+      const result = appData.results.find(r => r.__backendId === resultId);
+      if (!result) return;
+      
+      const studentAnswers = result.studentAnswers ? JSON.parse(result.studentAnswers) : {};
+      const questions = appData.questions.filter(q => q.subject === result.subject).sort((a, b) => a.questionNumber - b.questionNumber);
+      
+      let html = `
+        <div class="mb-4 p-3 bg-gray-100 rounded-xl">
+          <p><strong>Nama:</strong> ${result.studentName}</p>
+          <p><strong>NISN:</strong> ${result.studentNISN}</p>
+          <p><strong>Sekolah:</strong> ${result.studentSchool}</p>
+          <p><strong>Mata Pelajaran:</strong> ${result.subject}</p>
+          <p><strong>Nilai:</strong> ${result.finalScore.toFixed(1)}</p>
+        </div>
+        <div class="space-y-3">
+      `;
+      
+      questions.forEach((q, idx) => {
+        const answer = studentAnswers[q.__backendId];
+        let isCorrect = false;
+        let pointsEarned = 0;
+        let maxPoints = 1;
+        
+        if (q.questionType === 'multiple_choice') {
+          isCorrect = answer === q.correctAnswer;
+          pointsEarned = isCorrect ? 1 : 0;
+        } else if (q.questionType === 'multiple_answer') {
+          const correctAnswers = q.correctAnswers ? q.correctAnswers.split(',') : [];
+          const studentAns = answer ? answer.split(',') : [];
+          maxPoints = correctAnswers.length;
+          pointsEarned = studentAns.filter(a => correctAnswers.includes(a)).length;
+          isCorrect = pointsEarned === maxPoints;
+        } else {
+          const correctAns = q.statementAnswers ? JSON.parse(q.statementAnswers) : [];
+          const studentAns = answer ? JSON.parse(answer) : [];
+          maxPoints = correctAns.length;
+          pointsEarned = correctAns.filter((a, i) => a === studentAns[i]).length;
+          isCorrect = pointsEarned === maxPoints;
+        }
+        
+        html += `
+          <div class="p-3 rounded-xl ${isCorrect ? 'bg-green-50 border-l-4 border-green-500' : pointsEarned > 0 ? 'bg-yellow-50 border-l-4 border-yellow-500' : 'bg-red-50 border-l-4 border-red-500'}">
+            <p class="font-medium text-sm">Soal ${idx + 1}: ${q.question.substring(0, 50)}...</p>
+            <p class="text-xs text-gray-600">Jawaban: ${answer || '-'}</p>
+            <p class="text-xs ${isCorrect ? 'text-green-600' : pointsEarned > 0 ? 'text-yellow-600' : 'text-red-600'}">
+              Poin: ${pointsEarned}/${maxPoints}
+            </p>
+          </div>
+        `;
+      });
+      
+      html += '</div>';
+      
+      document.getElementById('detailContent').innerHTML = html;
+      document.getElementById('detailModal').classList.remove('hidden');
+    }
+    
+    // Edit Question
+    function editQuestion(questionId) {
+      const question = appData.questions.find(q => q.__backendId === questionId);
+      if (!question) return;
+      
+      editingQuestionId = questionId;
+      
+      let formHtml = `
+        <div class="space-y-4">
+          <div>
+            <label class="block text-sm font-medium text-gray-700 mb-1">Stimulus</label>
+            <textarea id="editStimulus" class="w-full px-4 py-2 border-2 border-gray-200 rounded-xl">${question.stimulus || ''}</textarea>
+          </div>
+          <div>
+            <label class="block text-sm font-medium text-gray-700 mb-1">URL Gambar</label>
+            <input type="text" id="editStimulusImage" value="${question.stimulusImage || ''}" class="w-full px-4 py-2 border-2 border-gray-200 rounded-xl">
+          </div>
+          <div>
+            <label class="block text-sm font-medium text-gray-700 mb-1">Pertanyaan</label>
+            <textarea id="editQuestion" class="w-full px-4 py-2 border-2 border-gray-200 rounded-xl">${question.question}</textarea>
+          </div>
+      `;
+      
+      if (question.questionType === 'multiple_choice') {
+        formHtml += `
+          <div class="space-y-2">
+            <div class="flex gap-2 items-center">
+              <span class="w-8 font-semibold">A.</span>
+              <input type="text" id="editOptionA" value="${question.optionA}" class="flex-1 px-4 py-2 border-2 border-gray-200 rounded-xl">
+            </div>
+            <div class="flex gap-2 items-center">
+              <span class="w-8 font-semibold">B.</span>
+              <input type="text" id="editOptionB" value="${question.optionB}" class="flex-1 px-4 py-2 border-2 border-gray-200 rounded-xl">
+            </div>
+            <div class="flex gap-2 items-center">
+              <span class="w-8 font-semibold">C.</span>
+              <input type="text" id="editOptionC" value="${question.optionC}" class="flex-1 px-4 py-2 border-2 border-gray-200 rounded-xl">
+            </div>
+            <div class="flex gap-2 items-center">
+              <span class="w-8 font-semibold">D.</span>
+              <input type="text" id="editOptionD" value="${question.optionD}" class="flex-1 px-4 py-2 border-2 border-gray-200 rounded-xl">
+            </div>
+            <div>
+              <label class="block text-sm font-medium text-gray-700 mb-1">Kunci Jawaban</label>
+              <select id="editCorrectAnswer" class="w-full px-4 py-2 border-2 border-gray-200 rounded-xl bg-white">
+                <option value="A" ${question.correctAnswer === 'A' ? 'selected' : ''}>A</option>
+                <option value="B" ${question.correctAnswer === 'B' ? 'selected' : ''}>B</option>
+                <option value="C" ${question.correctAnswer === 'C' ? 'selected' : ''}>C</option>
+                <option value="D" ${question.correctAnswer === 'D' ? 'selected' : ''}>D</option>
+              </select>
+            </div>
+          </div>
+        `;
+      } else if (question.questionType === 'multiple_answer') {
+        const correctAnswers = question.correctAnswers ? question.correctAnswers.split(',') : [];
+        formHtml += `
+          <div class="space-y-2">
+            <div class="flex gap-2 items-center">
+              <input type="checkbox" id="editMAA" ${correctAnswers.includes('A') ? 'checked' : ''} class="w-5 h-5">
+              <span class="w-8 font-semibold">A.</span>
+              <input type="text" id="editOptionA" value="${question.optionA}" class="flex-1 px-4 py-2 border-2 border-gray-200 rounded-xl">
+            </div>
+            <div class="flex gap-2 items-center">
+              <input type="checkbox" id="editMAB" ${correctAnswers.includes('B') ? 'checked' : ''} class="w-5 h-5">
+              <span class="w-8 font-semibold">B.</span>
+              <input type="text" id="editOptionB" value="${question.optionB}" class="flex-1 px-4 py-2 border-2 border-gray-200 rounded-xl">
+            </div>
+            <div class="flex gap-2 items-center">
+              <input type="checkbox" id="editMAC" ${correctAnswers.includes('C') ? 'checked' : ''} class="w-5 h-5">
+              <span class="w-8 font-semibold">C.</span>
+              <input type="text" id="editOptionC" value="${question.optionC}" class="flex-1 px-4 py-2 border-2 border-gray-200 rounded-xl">
+            </div>
+            <div class="flex gap-2 items-center">
+              <input type="checkbox" id="editMAD" ${correctAnswers.includes('D') ? 'checked' : ''} class="w-5 h-5">
+              <span class="w-8 font-semibold">D.</span>
+              <input type="text" id="editOptionD" value="${question.optionD}" class="flex-1 px-4 py-2 border-2 border-gray-200 rounded-xl">
+            </div>
+          </div>
+        `;
+      } else {
+        const statements = question.statements ? JSON.parse(question.statements) : ['', '', ''];
+        const answers = question.statementAnswers ? JSON.parse(question.statementAnswers) : ['true', 'true', 'true'];
+        formHtml += `
+          <div class="space-y-2">
+            ${statements.map((s, i) => `
+              <div class="flex gap-2 items-center">
+                <span class="w-6">${i + 1}.</span>
+                <input type="text" id="editTFStatement${i}" value="${s}" class="flex-1 px-4 py-2 border-2 border-gray-200 rounded-xl">
+                <select id="editTFAnswer${i}" class="px-2 py-2 border-2 border-gray-200 rounded-xl bg-white">
+                  <option value="true" ${answers[i] === 'true' ? 'selected' : ''}>Benar</option>
+                  <option value="false" ${answers[i] === 'false' ? 'selected' : ''}>Salah</option>
+                </select>
+              </div>
+            `).join('')}
+          </div>
+        `;
+      }
+      
+      formHtml += '</div>';
+      
+      document.getElementById('editFormContent').innerHTML = formHtml;
+      document.getElementById('editQuestionModal').classList.remove('hidden');
+    }
+    
+    // Save Edit
+    async function saveEdit() {
+      const question = appData.questions.find(q => q.__backendId === editingQuestionId);
+      if (!question) return;
+      
+      const updatedQuestion = { ...question };
+      updatedQuestion.stimulus = document.getElementById('editStimulus').value;
+      updatedQuestion.stimulusImage = document.getElementById('editStimulusImage').value;
+      updatedQuestion.question = document.getElementById('editQuestion').value;
+      
+      if (question.questionType === 'multiple_choice') {
+        updatedQuestion.optionA = document.getElementById('editOptionA').value;
+        updatedQuestion.optionB = document.getElementById('editOptionB').value;
+        updatedQuestion.optionC = document.getElementById('editOptionC').value;
+        updatedQuestion.optionD = document.getElementById('editOptionD').value;
+        updatedQuestion.correctAnswer = document.getElementById('editCorrectAnswer').value;
+      } else if (question.questionType === 'multiple_answer') {
+        updatedQuestion.optionA = document.getElementById('editOptionA').value;
+        updatedQuestion.optionB = document.getElementById('editOptionB').value;
+        updatedQuestion.optionC = document.getElementById('editOptionC').value;
+        updatedQuestion.optionD = document.getElementById('editOptionD').value;
+        const correctAnswers = [];
+        if (document.getElementById('editMAA').checked) correctAnswers.push('A');
+        if (document.getElementById('editMAB').checked) correctAnswers.push('B');
+        if (document.getElementById('editMAC').checked) correctAnswers.push('C');
+        if (document.getElementById('editMAD').checked) correctAnswers.push('D');
+        updatedQuestion.correctAnswers = correctAnswers.join(',');
+      } else {
+        const statements = [];
+        const answers = [];
+        for (let i = 0; i < 3; i++) {
+          statements.push(document.getElementById(`editTFStatement${i}`).value);
+          answers.push(document.getElementById(`editTFAnswer${i}`).value);
+        }
+        updatedQuestion.statements = JSON.stringify(statements);
+        updatedQuestion.statementAnswers = JSON.stringify(answers);
+      }
+      
+      const result = await window.dataSdk.update(updatedQuestion);
+      if (result.isOk) {
+        showToast('Soal berhasil diperbarui!');
+        document.getElementById('editQuestionModal').classList.add('hidden');
+        editingQuestionId = null;
+      } else {
+        showToast('Gagal memperbarui soal!');
+      }
+    }
+    
+    // Delete Question
+    function deleteQuestion(questionId) {
+      showConfirm('Hapus Soal', 'Apakah Anda yakin ingin menghapus soal ini?', async () => {
+        const question = appData.questions.find(q => q.__backendId === questionId);
+        if (!question) return;
+        
+        const result = await window.dataSdk.delete(question);
+        if (result.isOk) {
+          showToast('Soal berhasil dihapus!');
+        } else {
+          showToast('Gagal menghapus soal!');
+        }
+      });
+    }
+    
+    // Save Question
+    async function saveQuestion() {
+      const subject = document.getElementById('qSubject').value;
+      const qType = document.getElementById('qType').value;
+      const stimulus = document.getElementById('qStimulus').value;
+      const stimulusImage = document.getElementById('qStimulusImage').value;
+      const question = document.getElementById('qQuestion').value;
+      
+      if (!question) {
+        showToast('Pertanyaan harus diisi!');
+        return;
+      }
+      
+      if (appData.questions.length >= 999) {
+        showToast('Batas maksimal 999 soal tercapai!');
+        return;
+      }
+      
+      const existingQuestions = appData.questions.filter(q => q.subject === subject);
+      const questionNumber = existingQuestions.length + 1;
+      
+      const newQuestion = {
+        type: 'question',
+        subject,
+        questionNumber,
+        stimulus,
+        stimulusImage,
+        question,
+        questionType: qType,
+        optionA: '',
+        optionB: '',
+        optionC: '',
+        optionD: '',
+        correctAnswer: '',
+        correctAnswers: '',
+        statements: '',
+        statementAnswers: ''
+      };
+      
+      if (qType === 'multiple_choice') {
+        newQuestion.optionA = document.getElementById('qOptionA').value;
+        newQuestion.optionB = document.getElementById('qOptionB').value;
+        newQuestion.optionC = document.getElementById('qOptionC').value;
+        newQuestion.optionD = document.getElementById('qOptionD').value;
+        newQuestion.correctAnswer = document.getElementById('qCorrectAnswer').value;
+        
+        if (!newQuestion.optionA || !newQuestion.optionB || !newQuestion.optionC || !newQuestion.optionD) {
+          showToast('Semua opsi jawaban harus diisi!');
+          return;
+        }
+      } else if (qType === 'multiple_answer') {
+        newQuestion.optionA = document.getElementById('qMAOptionA').value;
+        newQuestion.optionB = document.getElementById('qMAOptionB').value;
+        newQuestion.optionC = document.getElementById('qMAOptionC').value;
+        newQuestion.optionD = document.getElementById('qMAOptionD').value;
+        
+        const correctAnswers = [];
+        if (document.getElementById('maA').checked) correctAnswers.push('A');
+        if (document.getElementById('maB').checked) correctAnswers.push('B');
+        if (document.getElementById('maC').checked) correctAnswers.push('C');
+        if (document.getElementById('maD').checked) correctAnswers.push('D');
+        newQuestion.correctAnswers = correctAnswers.join(',');
+        
+        if (correctAnswers.length === 0) {
+          showToast('Pilih minimal satu kunci jawaban!');
+          return;
+        }
+      } else {
+        const statements = [];
+        const answers = [];
+        document.querySelectorAll('.tf-statement').forEach((el, i) => {
+          statements.push(el.value);
+        });
+        document.querySelectorAll('.tf-answer').forEach((el) => {
+          answers.push(el.value);
+        });
+        
+        if (statements.some(s => !s)) {
+          showToast('Semua pernyataan harus diisi!');
+          return;
+        }
+        
+        newQuestion.statements = JSON.stringify(statements);
+        newQuestion.statementAnswers = JSON.stringify(answers);
+      }
+      
+      const result = await window.dataSdk.create(newQuestion);
+      if (result.isOk) {
+        showToast('Soal berhasil ditambahkan!');
+        clearForm();
+      } else {
+        showToast('Gagal menyimpan soal!');
+      }
+    }
+    
+    // Clear Form
+    function clearForm() {
+      document.getElementById('qStimulus').value = '';
+      document.getElementById('qStimulusImage').value = '';
+      document.getElementById('qQuestion').value = '';
+      document.getElementById('qOptionA').value = '';
+      document.getElementById('qOptionB').value = '';
+      document.getElementById('qOptionC').value = '';
+      document.getElementById('qOptionD').value = '';
+      document.getElementById('qMAOptionA').value = '';
+      document.getElementById('qMAOptionB').value = '';
+      document.getElementById('qMAOptionC').value = '';
+      document.getElementById('qMAOptionD').value = '';
+      document.getElementById('maA').checked = false;
+      document.getElementById('maB').checked = false;
+      document.getElementById('maC').checked = false;
+      document.getElementById('maD').checked = false;
+      document.querySelectorAll('.tf-statement').forEach(el => el.value = '');
+    }
+    
+    // Start Exam
+    function startExam() {
+      const name = document.getElementById('studentName').value.trim();
+      const nisn = document.getElementById('studentNISN').value.trim();
+      const school = document.getElementById('studentSchool').value;
+      const subject = document.getElementById('studentSubject').value;
+      
+      if (!name || !nisn || !school || !subject) {
+        showToast('Lengkapi semua data terlebih dahulu!');
+        return;
+      }
+      
+      const questions = appData.questions.filter(q => q.subject === subject);
+      if (questions.length === 0) {
+        showToast('Belum ada soal untuk mata pelajaran ini!');
+        return;
+      }
+      
+      // Shuffle questions
+      const shuffledQuestions = [...questions].sort(() => Math.random() - 0.5);
+      
+      currentExam = {
+        studentName: name,
+        studentNISN: nisn,
+        studentSchool: school,
+        subject,
+        questions: shuffledQuestions,
+        answers: {},
+        currentIndex: 0,
+        timeRemaining: subject === 'Bahasa Indonesia' ? 75 * 60 : 75 * 60,
+        timerInterval: null
+      };
+      
+      document.getElementById('examSubjectTitle').textContent = `Ujian ${subject}`;
+      document.getElementById('examStudentInfo').textContent = `${name} - ${school}`;
+      
+      showPage('examPage');
+      renderQuestionNav();
+      renderCurrentQuestion();
+      startTimer();
+    }
+    
+    // Timer
+    function startTimer() {
+      updateTimerDisplay();
+      currentExam.timerInterval = setInterval(() => {
+        currentExam.timeRemaining--;
+        updateTimerDisplay();
+        
+        if (currentExam.timeRemaining <= 0) {
+          clearInterval(currentExam.timerInterval);
+          submitExam(true);
+        }
+      }, 1000);
+    }
+    
+    function updateTimerDisplay() {
+      const minutes = Math.floor(currentExam.timeRemaining / 60);
+      const seconds = currentExam.timeRemaining % 60;
+      document.getElementById('timerDisplay').textContent = `${minutes.toString().padStart(2, '0')}:${seconds.toString().padStart(2, '0')}`;
+      
+      if (currentExam.timeRemaining <= 300) {
+        document.getElementById('timerDisplay').classList.add('pulse');
+      }
+    }
+    
+    // Render Question Navigation
+    function renderQuestionNav() {
+      const nav = document.getElementById('questionNav');
+      nav.innerHTML = currentExam.questions.map((_, idx) => `
+        <button class="question-nav-btn w-10 h-10 rounded-lg font-semibold ${currentExam.answers[currentExam.questions[idx].__backendId] ? 'bg-green-500 text-white' : 'bg-red-500 text-white'} ${idx === currentExam.currentIndex ? 'ring-2 ring-blue-500 ring-offset-2' : ''}" onclick="goToQuestion(${idx})">
+          ${idx + 1}
+        </button>
+      `).join('');
+    }
+    
+    // Render Current Question
+    function renderCurrentQuestion() {
+      const question = currentExam.questions[currentExam.currentIndex];
+      const container = document.getElementById('questionContent');
+      
+      let html = `
+        <div class="mb-4">
+          <span class="bg-blue-100 text-blue-700 px-3 py-1 rounded-full text-sm font-medium">Soal ${currentExam.currentIndex + 1} dari ${currentExam.questions.length}</span>
+        </div>
+      `;
+      
+      if (question.stimulus) {
+        html += `<div class="bg-gray-100 rounded-xl p-4 mb-4 text-gray-700 italic">${question.stimulus}</div>`;
+      }
+      
+      if (question.stimulusImage) {
+        html += `<img src="${question.stimulusImage}" class="max-h-48 rounded-xl mb-4 mx-auto" onerror="this.style.display='none'" alt="Gambar soal">`;
+      }
+      
+      html += `<p class="text-lg font-medium text-gray-800 mb-6">${question.question}</p>`;
+      
+      if (question.questionType === 'multiple_choice') {
+        const currentAnswer = currentExam.answers[question.__backendId] || '';
+        html += `
+          <div class="space-y-3">
+            ${['A', 'B', 'C', 'D'].map(opt => `
+              <button class="option-btn w-full text-left p-4 rounded-xl border-2 ${currentAnswer === opt ? 'selected' : 'border-gray-200 bg-white'}" onclick="selectAnswer('${opt}')">
+                <span class="font-semibold mr-2">${opt}.</span> ${question['option' + opt]}
+              </button>
+            `).join('')}
+          </div>
+        `;
+      } else if (question.questionType === 'multiple_answer') {
+        const currentAnswers = currentExam.answers[question.__backendId] ? currentExam.answers[question.__backendId].split(',') : [];
+        html += `
+          <div class="space-y-3">
+            <p class="text-sm text-gray-600 mb-2">Pilih semua jawaban yang benar:</p>
+            ${['A', 'B', 'C', 'D'].map(opt => `
+              <label class="checkbox-option flex items-center p-4 rounded-xl border-2 ${currentAnswers.includes(opt) ? 'border-green-500 bg-green-50' : 'border-gray-200 bg-white'} cursor-pointer">
+                <input type="checkbox" class="w-5 h-5 mr-3" ${currentAnswers.includes(opt) ? 'checked' : ''} onchange="toggleMultiAnswer('${opt}')">
+                <span class="font-semibold mr-2">${opt}.</span> ${question['option' + opt]}
+              </label>
+            `).join('')}
+          </div>
+        `;
+      } else {
+        const statements = question.statements ? JSON.parse(question.statements) : [];
+        const currentAnswers = currentExam.answers[question.__backendId] ? JSON.parse(currentExam.answers[question.__backendId]) : statements.map(() => '');
+        html += `
+          <div class="space-y-3">
+            <p class="text-sm text-gray-600 mb-2">Tentukan benar atau salah untuk setiap pernyataan:</p>
+            ${statements.map((s, i) => `
+              <div class="p-4 rounded-xl border-2 border-gray-200 bg-white">
+                <p class="mb-2">${i + 1}. ${s}</p>
+                <div class="flex gap-2">
+                  <button class="flex-1 py-2 rounded-lg font-medium ${currentAnswers[i] === 'true' ? 'bg-green-500 text-white' : 'bg-gray-100 text-gray-700'}" onclick="selectTrueFalse(${i}, 'true')">Benar</button>
+                  <button class="flex-1 py-2 rounded-lg font-medium ${currentAnswers[i] === 'false' ? 'bg-red-500 text-white' : 'bg-gray-100 text-gray-700'}" onclick="selectTrueFalse(${i}, 'false')">Salah</button>
+                </div>
+              </div>
+            `).join('')}
+          </div>
+        `;
+      }
+      
+      container.innerHTML = html;
+      
+      document.getElementById('prevQuestionBtn').disabled = currentExam.currentIndex === 0;
+      document.getElementById('nextQuestionBtn').disabled = currentExam.currentIndex === currentExam.questions.length - 1;
+    }
+    
+    // Answer Functions
+    function selectAnswer(answer) {
+      const question = currentExam.questions[currentExam.currentIndex];
+      currentExam.answers[question.__backendId] = answer;
+      renderQuestionNav();
+      renderCurrentQuestion();
+    }
+    
+    function toggleMultiAnswer(opt) {
+      const question = currentExam.questions[currentExam.currentIndex];
+      let currentAnswers = currentExam.answers[question.__backendId] ? currentExam.answers[question.__backendId].split(',') : [];
+      
+      if (currentAnswers.includes(opt)) {
+        currentAnswers = currentAnswers.filter(a => a !== opt);
+      } else {
+        currentAnswers.push(opt);
+      }
+      
+      currentExam.answers[question.__backendId] = currentAnswers.join(',');
+      renderQuestionNav();
+      renderCurrentQuestion();
+    }
+    
+    function selectTrueFalse(index, value) {
+      const question = currentExam.questions[currentExam.currentIndex];
+      const statements = question.statements ? JSON.parse(question.statements) : [];
+      let currentAnswers = currentExam.answers[question.__backendId] ? JSON.parse(currentExam.answers[question.__backendId]) : statements.map(() => '');
+      
+      currentAnswers[index] = value;
+      currentExam.answers[question.__backendId] = JSON.stringify(currentAnswers);
+      renderQuestionNav();
+      renderCurrentQuestion();
+    }
+    
+    // Navigation
+    function goToQuestion(index) {
+      currentExam.currentIndex = index;
+      renderQuestionNav();
+      renderCurrentQuestion();
+    }
+    
+    // Submit Exam
+    async function submitExam(timeUp = false) {
+      if (!timeUp) {
+        const unanswered = currentExam.questions.filter(q => !currentExam.answers[q.__backendId]);
+        if (unanswered.length > 0) {
+          showToast(`Masih ada ${unanswered.length} soal yang belum dijawab!`);
+          return;
+        }
+      }
+      
+      clearInterval(currentExam.timerInterval);
+      
+      // Calculate score
+      let totalScore = 0;
+      let maxScore = 0;
+      
+      currentExam.questions.forEach(q => {
+        const answer = currentExam.answers[q.__backendId];
+        
+        if (q.questionType === 'multiple_choice') {
+          maxScore += 1;
+          if (answer === q.correctAnswer) {
+            totalScore += 1;
+          }
+        } else if (q.questionType === 'multiple_answer') {
+          const correctAnswers = q.correctAnswers ? q.correctAnswers.split(',') : [];
+          maxScore += correctAnswers.length;
+          const studentAns = answer ? answer.split(',') : [];
+          totalScore += studentAns.filter(a => correctAnswers.includes(a)).length;
+        } else {
+          const correctAns = q.statementAnswers ? JSON.parse(q.statementAnswers) : [];
+          maxScore += correctAns.length;
+          const studentAns = answer ? JSON.parse(answer) : [];
+          totalScore += correctAns.filter((a, i) => a === studentAns[i]).length;
+        }
+      });
+      
+      const finalScore = (totalScore / maxScore) * 100;
+      
+      // Save result
+      const resultData = {
+        type: 'result',
+        studentName: currentExam.studentName,
+        studentNISN: currentExam.studentNISN,
+        studentSchool: currentExam.studentSchool,
+        subject: currentExam.subject,
+        studentAnswers: JSON.stringify(currentExam.answers),
+        score: totalScore,
+        maxScore: maxScore,
+        finalScore: finalScore,
+        submittedAt: new Date().toISOString()
+      };
+      
+      await window.dataSdk.create(resultData);
+      
+      // Show result
+      document.getElementById('resultStudentName').textContent = `${currentExam.studentName} - ${currentExam.studentSchool}`;
+      document.getElementById('resultScore').textContent = finalScore.toFixed(1);
+      document.getElementById('resultCorrect').textContent = totalScore;
+      document.getElementById('resultWrong').textContent = maxScore - totalScore;
+      
+      // Show details
+      let detailsHtml = '';
+      currentExam.questions.forEach((q, idx) => {
+        const answer = currentExam.answers[q.__backendId];
+        let isCorrect = false;
+        
+        if (q.questionType === 'multiple_choice') {
+          isCorrect = answer === q.correctAnswer;
+        } else if (q.questionType === 'multiple_answer') {
+          const correctAnswers = q.correctAnswers ? q.correctAnswers.split(',') : [];
+          const studentAns = answer ? answer.split(',') : [];
+          isCorrect = correctAnswers.every(a => studentAns.includes(a)) && studentAns.every(a => correctAnswers.includes(a));
+        } else {
+          const correctAns = q.statementAnswers ? JSON.parse(q.statementAnswers) : [];
+          const studentAns = answer ? JSON.parse(answer) : [];
+          isCorrect = correctAns.every((a, i) => a === studentAns[i]);
+        }
+        
+        detailsHtml += `
+          <div class="flex items-center gap-2 p-2 rounded ${isCorrect ? 'bg-green-100' : 'bg-red-100'}">
+            <span class="font-medium">Soal ${idx + 1}:</span>
+            <span class="${isCorrect ? 'text-green-600' : 'text-red-600'}">${isCorrect ? '✓ Benar' : '✗ Salah'}</span>
+          </div>
+        `;
+      });
+      document.getElementById('resultDetails').innerHTML = detailsHtml;
+      
+      showPage('resultPage');
+    }
+    
+    // Show Page
+    function showPage(pageId) {
+      ['homePage', 'adminPanel', 'examPage', 'resultPage'].forEach(id => {
+        document.getElementById(id).classList.add('hidden');
+      });
+      document.getElementById(pageId).classList.remove('hidden');
+    }
+    
+    // Setup Event Listeners
+    function setupEventListeners() {
+      // NISN validation
+      document.getElementById('studentNISN').addEventListener('input', function(e) {
+        const value = e.target.value;
+        const errorEl = document.getElementById('nisnError');
+        if (/[^0-9]/.test(value)) {
+          e.target.value = value.replace(/[^0-9]/g, '');
+          errorEl.classList.remove('hidden');
+          setTimeout(() => errorEl.classList.add('hidden'), 3000);
+        }
+      });
+      
+      // Start exam button
+      document.getElementById('startExamBtn').addEventListener('click', startExam);
+      
+      // Admin login
+      document.getElementById('showAdminBtn').addEventListener('click', () => {
+        document.getElementById('adminLoginModal').classList.remove('hidden');
+      });
+      
+      document.getElementById('cancelAdminBtn').addEventListener('click', () => {
+        document.getElementById('adminLoginModal').classList.add('hidden');
+        document.getElementById('adminPassword').value = '';
+        document.getElementById('adminError').classList.add('hidden');
+      });
+      
+      document.getElementById('togglePassword').addEventListener('click', () => {
+        const input = document.getElementById('adminPassword');
+        const icon = document.getElementById('eyeIcon');
+        if (input.type === 'password') {
+          input.type = 'text';
+          icon.textContent = '🙈';
+        } else {
+          input.type = 'password';
+          icon.textContent = '👁️';
+        }
+      });
+      
+      document.getElementById('loginAdminBtn').addEventListener('click', () => {
+        const password = document.getElementById('adminPassword').value;
+        if (password === 'admin') {
+          document.getElementById('adminLoginModal').classList.add('hidden');
+          document.getElementById('adminPassword').value = '';
+          showPage('adminPanel');
+        } else {
+          document.getElementById('adminError').classList.remove('hidden');
+        }
+      });
+      
+      document.getElementById('backFromAdmin').addEventListener('click', () => {
+        showPage('homePage');
+      });
+      
+      // Admin tabs
+      document.querySelectorAll('.admin-tab').forEach(tab => {
+        tab.addEventListener('click', function() {
+          document.querySelectorAll('.admin-tab').forEach(t => {
+            t.classList.remove('bg-blue-600', 'text-white');
+            t.classList.add('bg-gray-200', 'text-gray-700');
+          });
+          this.classList.remove('bg-gray-200', 'text-gray-700');
+          this.classList.add('bg-blue-600', 'text-white');
+          
+          const tabName = this.dataset.tab;
+          document.querySelectorAll('.admin-tab-content').forEach(c => c.classList.add('hidden'));
+          document.getElementById(tabName + 'Tab').classList.remove('hidden');
+        });
+      });
+      
+      // Question type toggle
+      document.getElementById('qType').addEventListener('change', function() {
+        document.getElementById('mcOptions').classList.add('hidden');
+        document.getElementById('maOptions').classList.add('hidden');
+        document.getElementById('tfOptions').classList.add('hidden');
+        
+        switch (this.value) {
+          case 'multiple_choice':
+            document.getElementById('mcOptions').classList.remove('hidden');
+            break;
+          case 'multiple_answer':
+            document.getElementById('maOptions').classList.remove('hidden');
+            break;
+          case 'true_false':
+            document.getElementById('tfOptions').classList.remove('hidden');
+            break;
+        }
+      });
+      
+      // Save question
+      document.getElementById('saveQuestionBtn').addEventListener('click', saveQuestion);
+      
+      // Clear form
+      document.getElementById('clearFormBtn').addEventListener('click', clearForm);
+      
+      // Preview filter
+      document.getElementById('previewSubject').addEventListener('change', renderQuestionsList);
+      
+      // Analysis filters
+      document.getElementById('analysisSubject').addEventListener('change', renderAnalysisTable);
+      document.getElementById('analysisSchool').addEventListener('change', renderAnalysisTable);
+      document.getElementById('analysisSort').addEventListener('change', renderAnalysisTable);
+      
+      // Exam navigation
+      document.getElementById('prevQuestionBtn').addEventListener('click', () => {
+        if (currentExam.currentIndex > 0) {
+          currentExam.currentIndex--;
+          renderQuestionNav();
+          renderCurrentQuestion();
+        }
+      });
+      
+      document.getElementById('nextQuestionBtn').addEventListener('click', () => {
+        if (currentExam.currentIndex < currentExam.questions.length - 1) {
+          currentExam.currentIndex++;
+          renderQuestionNav();
+          renderCurrentQuestion();
+        }
+      });
+      
+      // Submit exam
+      document.getElementById('submitExamBtn').addEventListener('click', () => submitExam(false));
+      
+      // Back to home
+      document.getElementById('backToHomeBtn').addEventListener('click', () => {
+        document.getElementById('studentName').value = '';
+        document.getElementById('studentNISN').value = '';
+        document.getElementById('studentSchool').value = '';
+        document.getElementById('studentSubject').value = '';
+        showPage('homePage');
+      });
+      
+      // Edit modal
+      document.getElementById('cancelEditBtn').addEventListener('click', () => {
+        document.getElementById('editQuestionModal').classList.add('hidden');
+        editingQuestionId = null;
+      });
+      
+      document.getElementById('saveEditBtn').addEventListener('click', saveEdit);
+      
+      // Detail modal
+      document.getElementById('closeDetailBtn').addEventListener('click', () => {
+        document.getElementById('detailModal').classList.add('hidden');
+      });
+      
+      // Confirm modal
+      document.getElementById('confirmCancelBtn').addEventListener('click', () => {
+        document.getElementById('confirmModal').classList.add('hidden');
+        confirmCallback = null;
+      });
+      
+      document.getElementById('confirmOkBtn').addEventListener('click', () => {
+        document.getElementById('confirmModal').classList.add('hidden');
+        if (confirmCallback) {
+          confirmCallback();
+          confirmCallback = null;
+        }
+      });
+    }
+    
+    // Initialize app
+    initApp();
+  </script>
+ <script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'9d72428c90a0fd84',t:'MTc3MjY0MTc2OC4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html>
